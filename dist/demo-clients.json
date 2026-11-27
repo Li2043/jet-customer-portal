@@ -1,57 +1,57 @@
 [
   {
     "id": 9001,
-    "name": "北辰科技",
-    "country": "中国",
-    "city": "上海",
+    "name": "Northstar Technologies",
+    "country": "China",
+    "city": "Shanghai",
     "created_at": "2026-09-12T00:00:00Z"
   },
   {
     "id": 9002,
     "name": "Harbor Systems",
-    "country": "美国",
+    "country": "United States",
     "city": "Seattle",
     "created_at": "2026-10-04T00:00:00Z"
   },
   {
     "id": 9003,
     "name": "Maple Works",
-    "country": "加拿大",
+    "country": "Canada",
     "city": "Toronto",
     "created_at": "2026-10-19T00:00:00Z"
   },
   {
     "id": 9004,
-    "name": "东岚智能",
-    "country": "中国",
-    "city": "深圳",
+    "name": "Eastwind Intelligence",
+    "country": "China",
+    "city": "Shenzhen",
     "created_at": "2026-11-03T00:00:00Z"
   },
   {
     "id": 9005,
     "name": "Westbridge Lab",
-    "country": "英国",
+    "country": "United Kingdom",
     "city": "London",
     "created_at": "2026-11-08T00:00:00Z"
   },
   {
     "id": 9006,
     "name": "Southern Devices",
-    "country": "澳大利亚",
+    "country": "Australia",
     "city": "Sydney",
     "created_at": "2026-11-16T00:00:00Z"
   },
   {
     "id": 9007,
-    "name": "远川电子",
-    "country": "中国",
-    "city": "杭州",
+    "name": "Riverstone Electronics",
+    "country": "China",
+    "city": "Hangzhou",
     "created_at": "2026-11-22T00:00:00Z"
   },
   {
     "id": 9008,
     "name": "Pacific Studio",
-    "country": "美国",
+    "country": "United States",
     "city": "Austin",
     "created_at": "2026-11-25T00:00:00Z"
   }
