@@ -26,7 +26,7 @@ form.addEventListener('submit', async event => {
   const password = passwordInput.value;
   passwordInput.value = '';
   passwordInput.disabled = unlockButton.disabled = true;
-  statusText.textContent = 'Unlocking tickets…';
+  statusText.textContent = 'Unlocking dashboard…';
   try {
     const envelope = await fetchPacket('access-v1.enc');
     const key = await unlockKey(password,envelope);
@@ -41,15 +41,14 @@ form.addEventListener('submit', async event => {
     const shell = document.getElementById('private-shell');
     document.body.append(shell.content);
     shell.remove();
-    document.getElementById('lock').onclick = () => location.replace('./');
+    document.getElementById('lock').onclick = () => { history.replaceState(null, '', location.pathname); location.reload(); };
     const script = document.createElement('script');
-    script.src = 'portal.js';
-    if (!location.hash) history.replaceState(null,'','#tickets');
+    script.src = 'portal.js?v=locked-home';
     document.body.append(script);
   } catch (error) {
     passwordInput.disabled = unlockButton.disabled = false;
     passwordInput.focus();
-    statusText.textContent = error.name === 'OperationError' ? 'Could not unlock tickets. Check your password and try again.' : 'Could not load private tickets. Refresh and try again.';
+    statusText.textContent = error.name === 'OperationError' ? 'Could not unlock the dashboard. Check your password and try again.' : 'Could not load the dashboard. Refresh and try again.';
   }
 });
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });

@@ -5,3 +5,4 @@ private-keys/
 dist/demo-clients.json
 dist/demo-data.js
 dist/demo-tickets.json
+dist/summary.json

@@ -1,11 +1,10 @@
 JET Service Dashboard
 
-GitHub Pages serves the English overview from dist. summary.json contains
-aggregates only. Private tickets are encrypted locally before publication
-with AES-256-GCM, a random 256-bit key and a fresh 96-bit nonce. tickets.enc
-contains the nonce followed by the ciphertext and 128-bit authentication tag.
+Open the Pages homepage and enter the dashboard password. The browser decrypts
+the snapshot in memory and opens Overview. Tickets and the overview charts use
+the same records. Reload or select Lock to require the password again.
 
-Use "Unlock private tickets" and enter the dashboard password. PBKDF2-SHA-256
-(600,000 iterations and a random 16-byte salt) derives the AES-256-GCM key
-that unwraps the ticket key in access-v1.enc. The browser decrypts the
-snapshot in memory. The shared password grants access to all tickets.
+The deployed site contains no plaintext snapshot or aggregate data file.
+tickets.enc contains the AES-256-GCM encrypted records. access-v1.enc wraps the
+ticket key using a password-derived key (PBKDF2-SHA-256, 600,000 iterations).
+The shared password grants access to the complete snapshot.
