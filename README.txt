@@ -1,9 +1,10 @@
-JET Customer Service Dashboard — Tabler demo
+JET Service Dashboard
 
-English dashboard with welcome card, client growth sparkline, resolution ring, response and resolution charts, stacked ticket volumes, interactive country choropleth, category charts, ticket search and activity details.
+GitHub Pages serves the English overview from dist. summary.json contains
+aggregates only. Private tickets are encrypted locally before publication
+with AES-256-GCM, a random 256-bit key and a fresh 96-bit nonce. tickets.enc
+contains the nonce followed by the ciphertext and 128-bit authentication tag.
 
-185 fictional tickets, 8 fictional client companies, 5 countries. Reference date: 2026-11-27. No live Freshdesk connection. Existing owner-only Sites access is preserved.
-
-Map selection filters the adjacent country summary. The date selector updates period ticket statistics and new client counts. Country shading represents total client companies as of the reference date.
-
-Tabler and world-atlas license files are included in dist/assets.
+Use "Unlock private tickets" and select the key file on your device.
+The browser decrypts the snapshot in memory. Anyone holding the key can
+open all tickets in this snapshot. Keep the key and plaintext outside Git.
