@@ -17,3 +17,4 @@
   .sidebar .private-entry { grid-column: 2; grid-row: 1; }
   .sidebar:has(.private-entry) nav { grid-column: 1 / -1; grid-row: 2; margin: 0; }
 }
+.chart-body{padding:0 24px 22px}.mix-label,.agent-line{font-size:13px;margin:8px 0 3px}.mix-bar{display:flex;height:14px;border-radius:3px;overflow:hidden}.mix-legend{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:16px;font-size:12px}.mix-legend span{padding-left:4px}.chart-body svg{width:100%;font-size:11px;fill:#556779}[role=button]:focus-visible{outline:2px solid #0077b6}.mini-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
