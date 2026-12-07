@@ -122,35 +122,16 @@ function renderInsights(rows) {
   const team=$('team-load');
   team.replaceChildren();
   const agents=groups(rows,'responder_id').map(([name,items])=>({name,count:items.length,hours:items.reduce((n,t)=>n+t.logged_minutes,0)/60}));
-  const ns='http://www.w3.org/2000/svg';
-  const svg=document.createElementNS(ns,'svg');
-  svg.setAttribute('viewBox','0 0 430 205');
-  svg.setAttribute('aria-label','Assigned tickets versus logged hours');
-  function mark(tag,attrs,text){
-    const n=document.createElementNS(ns,tag);
-    Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));
-    if(text!==undefined)n.textContent=text;
-    svg.append(n);return n;
-  }
-  const maxH=Math.max(1,...agents.map(a=>Math.ceil(a.hours/10)*10));
-  const maxN=Math.max(1,...agents.map(a=>Math.ceil(a.count/10)*10));
-  for(const fraction of [0,.5,1]){
-    const y=165-fraction*140;
-    mark('line',{x1:40,x2:398,y1:y,y2:y,stroke:'#dce5eb'});
-    mark('text',{x:2,y:y+3},Math.round(fraction*maxH));
-    mark('text',{x:40+fraction*350,y:182},Math.round(fraction*maxN));
-  }
-  mark('text',{x:2,y:13},'Logged hours');
-  mark('text',{x:180,y:202},'Assigned tickets');
-  for(const a of agents){
-    const dot=mark('circle',{cx:40+350*a.count/maxN,cy:165-140*a.hours/maxH,r:6,fill:'#0077b6',opacity:.8});
-    const tip=document.createElementNS(ns,'title');
-    tip.textContent=a.name+' · '+a.count+' tickets · '+a.hours.toFixed(1)+' h';
-    dot.append(tip);bindDrill(dot,tip.textContent,t=>t.responder_id===a.name);
-  }
-  team.append(svg);
-  for(const a of agents){
-    const line=el('div',a.name+' · '+a.count+' tickets · '+a.hours.toFixed(1)+' h','agent-line');
-    bindDrill(line,a.name,t=>t.responder_id===a.name);team.append(line);
+  for (const agent of agents) {
+    const row = el('div', undefined, 'workload-row');
+    const label = el('div', undefined, 'workload-label');
+    label.append(el('strong', agent.name), el('span', agent.count+' tickets · '+agent.hours.toFixed(1)+' h logged'));
+    const track = el('div', undefined, 'workload-track');
+    const bar = el('div', undefined, 'workload-bar');
+    bar.style.width = (100*agent.count/agents[0].count)+'%';
+    track.append(bar);
+    row.append(label, track);
+    bindDrill(row, label.textContent, t=>t.responder_id===agent.name);
+    team.append(row);
   }
 }

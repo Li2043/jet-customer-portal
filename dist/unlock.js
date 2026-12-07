@@ -43,7 +43,7 @@ form.addEventListener('submit', async event => {
     shell.remove();
     document.getElementById('lock').onclick = () => { history.replaceState(null, '', location.pathname); location.reload(); };
     const script = document.createElement('script');
-    script.src = 'portal.js?v=workload';
+    script.src = 'portal.js?v=ranked-workload';
     document.body.append(script);
   } catch (error) {
     passwordInput.disabled = unlockButton.disabled = false;
